@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Universal Laptop Problem Solver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            color: #00ffcc;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            color: #000;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #00cc99;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f4f4f4;
+            border-left: 6px solid #00cc99;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            margin: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>💻 Universal Laptop Problem Solver</h1>
+        <p>Describe ANY laptop problem — get a solution instantly</p>
+    </header>
+
+    <div class="container">
+        <h2>Describe your laptop problem</h2>
+        <textarea id="problem"
+            placeholder="Example: laptop not turning on, screen flickering, slow performance, virus..."></textarea>
+        <button onclick="solve()">Get Solution</button>
+
+        <div class="result" id="solution"></div>
+    </div>
+
+    <footer>© 2026 Laptop AI Support System</footer>
+
+    <script>
+        function solve() {
+            let p = document.getElementById("problem").value.toLowerCase();
+            let s = "";
+
+            // POWER
+            if (p.match(/power|not turning on|dead|no power/)) {
+                s = `
+🔌 <b>Power / Startup Issue</b><br>
+✔ Check charger and power cable<br>
+✔ Try a different socket<br>
+✔ Remove battery (if removable) and hold power button 30 seconds<br>
+✔ Possible motherboard or power IC issue
+`;
+            }
+
+            // DISPLAY
+            else if (p.match(/screen|display|black|flicker|lines/)) {
+                s = `
+🖥️ <b>Screen / Display Problem</b><br>
+✔ Increase brightness<br>
+✔ Connect external monitor<br>
+✔ Update graphics driver<br>
+✔ Screen cable or panel may be faulty
+`;
+            }
+
+            // PERFORMANCE
+            else if (p.match(/slow|lag|freeze|hang/)) {
+                s = `
+🐌 <b>Slow / Freezing Laptop</b><br>
+✔ Disable startup applications<br>
+✔ Delete junk files<br>
+✔ Scan for virus<br>
+✔ Upgrade RAM or SSD
+`;
+            }
+
+            // OVERHEATING
+            else if (p.match(/heat|hot|overheat|fan noise/)) {
+                s = `
+🔥 <b>Overheating Problem</b><br>
+✔ Clean fan and air vents<br>
+✔ Replace thermal paste<br>
+✔ Use cooling pad<br>
+✔ Avoid blocking ventilation
+`;
+            }
+
+            // BATTERY
+            else if (p.match(/battery|charging|drain/)) {
+                s = `
+🔋 <b>Battery / Charging Issue</b><br>
+✔ Use original charger<br>
+✔ Avoid overcharging<br>
+✔ Reduce screen brightness<br>
+✔ Replace battery if weak
+`;
+            }
+
+            // KEYBOARD / TOUCHPAD
+            else if (p.match(/keyboard|key|touchpad|mouse/)) {
+                s = `
+⌨️ <b>Keyboard / Touchpad Issue</b><br>
+✔ Restart laptop<br>
+✔ Update drivers<br>
+✔ Clean dust or liquid damage<br>
+✔ Replace component if faulty
+`;
+            }
+
+            // AUDIO
+            else if (p.match(/sound|audio|speaker|mic/)) {
+                s = `
+🔊 <b>Audio / Sound Problem</b><br>
+✔ Check volume & mute settings<br>
+✔ Select correct playback device<br>
+✔ Update sound driver<br>
+✔ Test with headphones
+`;
+            }
+
+            // WIFI / NETWORK
+            else if (p.match(/wifi|internet|network|connected/)) {
+                s = `
+📶 <b>Internet / Wi-Fi Issue</b><br>
+✔ Restart router<br>
+✔ Forget and reconnect Wi-Fi<br>
+✔ Update network driver<br>
+✔ Reset network settings
+`;
+            }
+
+            // STORAGE
+            else if (p.match(/storage|disk|space|full/)) {
+                s = `
+💾 <b>Storage / Disk Full</b><br>
+✔ Delete unnecessary files<br>
+✔ Use Disk Cleanup<br>
+✔ Move files to external drive<br>
+✔ Upgrade hard disk
+`;
+            }
+
+            // USB
+            else if (p.match(/usb|port|pendrive/)) {
+                s = `
+🔌 <b>USB / Port Problem</b><br>
+✔ Try another USB port<br>
+✔ Restart laptop<br>
+✔ Update USB drivers<br>
+✔ Check USB device
+`;
+            }
+
+            // VIRUS / SECURITY
+            else if (p.match(/virus|malware|hacked|popup/)) {
+                s = `
+🦠 <b>Virus / Malware Issue</b><br>
+✔ Install trusted antivirus<br>
+✔ Run full system scan<br>
+✔ Remove suspicious software<br>
+✔ Update operating system
+`;
+            }
+
+            // BLUE SCREEN
+            else if (p.match(/blue screen|bsod|error/)) {
+                s = `
+💥 <b>System Error / Blue Screen</b><br>
+✔ Restart laptop<br>
+✔ Uninstall recent software<br>
+✔ Update Windows & drivers<br>
+✔ Check RAM and hardware
+`;
+            }
+
+            // DEFAULT – ALWAYS SOLUTION
+            else {
+                s = `
+🧠 <b>General Laptop Troubleshooting</b><br>
+✔ Restart your laptop<br>
+✔ Update Windows and drivers<br>
+✔ Scan for viruses<br>
+✔ Check hardware connections<br>
+✔ If problem persists, consult a technician
+`;
+            }
+
+            document.getElementById("solution").innerHTML = s;
+        }
+    </script>
+
+</body>
+
+</html>
